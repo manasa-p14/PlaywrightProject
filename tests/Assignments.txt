@@ -1,0 +1,22 @@
+
+(async()=>{
+
+//Open chrome browser from chromium instance
+awaitchromium.launch({headless:false,channel:'chrome'});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+})

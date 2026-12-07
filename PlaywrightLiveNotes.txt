@@ -1,0 +1,59 @@
+
+playwright
+============
+-Playwright is end to end automation testing framework for UI test,API test and mobile web app testing
+File structure
+=============
+1. create spec file:filename.spec.test
+2. Inside spec file ----> maintain test() every test() is single test case in Playwright
+
+How to design test case in Playwright
+===============
+1. Using playwright Test Runner (recommended setup)
+
+import {test} from "@playwright/test"
+
+2. using Asynchronus Function (IIFE)
+-for manual browser setup and execution
+
+Fixtures
+========
+-To design and test playwright test cases, test environment(browser,context or on page) will provided by Fixtures
+-Fixture will help to provide some environment to test case
+
+Types
+=======
+1. Inbuild Fixture
+------------
+-playwright support 4 Fixtures
+-------------
+1. Browser: playwright default browsers(chromium,webkit,firefox)
+2. Browser context: create Isolated browser session for example in Incognito window (cookies will not shared)
+3. Page: creates one tab within browser
+4. Request(API)
+
+2.Custom Fixture
+---------
+here we can design our own fixtures
+
+How to run playwright Test case
+================
+1. To run all test cases under test folder in headless mode (By default test executes in headless (without UI) mode)
+  npx playwright test
+
+2. To run all test cases under tests folder with headed mode (UI)
+    npx playwright test --headed
+
+3. To run specific test case or spec file with headed mode(UI)
+   npx playwright test tests/tests/TC002_GoogleTitleUrlValidation.spec.ts --headed
+
+4. To run specific spec file on only one browser
+   npx playwright test tests/TC002_GoogleTitleUrlValidation.spec.ts --headed --project=chromium
+
+5. To run test on one worker
+    npx playwright test --headed --project=chromium --workers=1
+
+    Assertion Methods
+    ================
+    1. toHaveTitle():promise<void>
+      Ensures
